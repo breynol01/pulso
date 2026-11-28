@@ -17,7 +17,13 @@ struct PulsoApp: App {
 
 @MainActor
 final class AppDelegate: NSObject, UIApplicationDelegate {
-    let services = AppServices()
+    let services: AppServices
+
+    override init() {
+        Provisioning.applyFromEnvironment() // before AppServices reads the settings
+        services = AppServices()
+        super.init()
+    }
 
     func application(
         _ application: UIApplication,

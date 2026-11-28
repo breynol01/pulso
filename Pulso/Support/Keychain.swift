@@ -33,3 +33,21 @@ enum Keychain {
         ]
     }
 }
+
+/// One-time setup from the Mac, so the server address and token don't have to be typed on
+/// the phone: `xcrun devicectl device process launch` with `PULSO_ENDPOINT` / `PULSO_TOKEN`
+/// in the launch environment (pass the token as `DEVICECTL_CHILD_PULSO_TOKEN` so it stays out
+/// of argv). The values are saved exactly where Settings saves them (UserDefaults, Keychain).
+/// A normal launch has neither variable and changes nothing.
+enum Provisioning {
+    static func applyFromEnvironment(_ env: [String: String] = ProcessInfo.processInfo.environment) {
+        if let endpoint = env["PULSO_ENDPOINT"]?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !endpoint.isEmpty {
+            UserDefaults.standard.set(endpoint, forKey: SettingsKeys.endpoint)
+        }
+        if let token = env["PULSO_TOKEN"]?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !token.isEmpty {
+            Keychain.set(token, for: SettingsKeys.tokenAccount)
+        }
+    }
+}
