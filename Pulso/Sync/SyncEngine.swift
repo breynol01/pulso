@@ -19,6 +19,14 @@ enum SyncReason: CustomStringConvertible, Sendable {
         case .reimport: "full re-import"
         }
     }
+
+    /// Background wakes may share a pass; user-visible requests may not.
+    var coalesces: Bool {
+        switch self {
+        case .observer, .backgroundRefresh: true
+        case .manual, .foreground, .settingsChanged, .reimport: false
+        }
+    }
 }
 
 enum CatchUp {
@@ -60,7 +68,7 @@ actor SyncEngine {
     /// GET /latest from the configured server; nil when unavailable.
     private let latestHints: @Sendable () async -> [String: String]?
     private var anchorCache: [String: HKQueryAnchor] = [:]
-    private var chain: Task<Void, Never>?
+    private let queue = SyncQueue()
     /// Types whose query threw last time (typically authorization not yet
     /// granted for a newly added type). They must not hold the catch-up
     /// gate open on every background wake; cleared on user-visible passes
@@ -85,15 +93,14 @@ actor SyncEngine {
     }
 
     /// Every trigger funnels here. Passes are serialized; each caller returns
-    /// after its own pass (and the outbox drain it triggers) completes.
+    /// after a pass that started after its request (and the outbox drain it
+    /// triggers) completes. Background wakes coalesce (see SyncQueue): one
+    /// HealthKit wake fires every observer at once, and each must not queue
+    /// its own full pass.
     func requestSync(_ reason: SyncReason) async {
-        let previous = chain
-        let task = Task {
-            await previous?.value
+        await queue.submit(coalesce: reason.coalesces) {
             await self.performSync(reason)
         }
-        chain = task
-        await task.value
     }
 
     private func performSync(_ reason: SyncReason) async {

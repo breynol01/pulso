@@ -109,14 +109,15 @@ final class TriggerHub {
                 UIApplication.shared.endBackgroundTask(backgroundTask)
             }
         }
-        if UIApplication.shared.isProtectedDataAvailable {
-            await log.info("observer wake: \(key)")
-        } else {
-            // F2: health data is unreadable while locked. The attempt is
-            // still made — it fails cleanly without moving anchors — and the
-            // next unlock-time trigger catches up.
-            await log.info("observer wake (\(key)) while device locked — will catch up after unlock")
+        guard UIApplication.shared.isProtectedDataAvailable else {
+            // F2: health data is unreadable while locked, so a pass would
+            // fail every type. Skip it and return promptly: samples written
+            // while locked are committed when the device unlocks, and that
+            // commit triggers a fresh observer wake that can read them.
+            await log.info("observer wake (\(key)) while device locked — skipped; unlock re-delivers")
+            return
         }
+        await log.info("observer wake: \(key)")
         let engine = engine
         await withTimeout(seconds: 25) {
             await engine.requestSync(.observer(key))
