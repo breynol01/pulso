@@ -36,6 +36,8 @@
 		B1000000000000000000001F /* AnchorStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F1000000000000000000001F /* AnchorStoreTests.swift */; };
 		B10000000000000000000020 /* WireFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000020 /* WireFormatTests.swift */; };
 		B10000000000000000000021 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000021 /* TestSupport.swift */; };
+		C3A343EE112066D216280368 /* SyncQueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40410FAB990752C9520D9B32 /* SyncQueueTests.swift */; };
+		F20AB3E7FC65D9E7719A5D8F /* SyncQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228975EE64BAF180D49BA670 /* SyncQueue.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,6 +51,8 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		228975EE64BAF180D49BA670 /* SyncQueue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncQueue.swift; sourceTree = "<group>"; };
+		40410FAB990752C9520D9B32 /* SyncQueueTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncQueueTests.swift; sourceTree = "<group>"; };
 		F10000000000000000000001 /* PulsoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulsoApp.swift; sourceTree = "<group>"; };
 		F10000000000000000000002 /* AppServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppServices.swift; sourceTree = "<group>"; };
 		F10000000000000000000003 /* SampleDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDTO.swift; sourceTree = "<group>"; };
@@ -165,6 +169,7 @@
 				F1000000000000000000000C /* Outbox.swift */,
 				F1000000000000000000000D /* Uploader.swift */,
 				F1000000000000000000000E /* TriggerHub.swift */,
+				228975EE64BAF180D49BA670 /* SyncQueue.swift */,
 			);
 			path = Sync;
 			sourceTree = "<group>";
@@ -200,6 +205,7 @@
 				F1000000000000000000001F /* AnchorStoreTests.swift */,
 				F10000000000000000000020 /* WireFormatTests.swift */,
 				F10000000000000000000021 /* TestSupport.swift */,
+				40410FAB990752C9520D9B32 /* SyncQueueTests.swift */,
 			);
 			path = PulsoTests;
 			sourceTree = "<group>";
@@ -326,6 +332,7 @@
 				B10000000000000000000014 /* StatusView.swift in Sources */,
 				B10000000000000000000015 /* SettingsView.swift in Sources */,
 				B10000000000000000000016 /* LogView.swift in Sources */,
+				F20AB3E7FC65D9E7719A5D8F /* SyncQueue.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -339,6 +346,7 @@
 				B1000000000000000000001F /* AnchorStoreTests.swift in Sources */,
 				B10000000000000000000020 /* WireFormatTests.swift in Sources */,
 				B10000000000000000000021 /* TestSupport.swift in Sources */,
+				C3A343EE112066D216280368 /* SyncQueueTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
