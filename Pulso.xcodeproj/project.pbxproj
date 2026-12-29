@@ -37,6 +37,7 @@
 		B10000000000000000000020 /* WireFormatTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000020 /* WireFormatTests.swift */; };
 		B10000000000000000000021 /* TestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = F10000000000000000000021 /* TestSupport.swift */; };
 		C3A343EE112066D216280368 /* SyncQueueTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40410FAB990752C9520D9B32 /* SyncQueueTests.swift */; };
+		F5D15D939B207086D62B95C5 /* HistoryResendTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F05F151EA9338C780D9C0A08 /* HistoryResendTests.swift */; };
 		F20AB3E7FC65D9E7719A5D8F /* SyncQueue.swift in Sources */ = {isa = PBXBuildFile; fileRef = 228975EE64BAF180D49BA670 /* SyncQueue.swift */; };
 /* End PBXBuildFile section */
 
@@ -53,6 +54,7 @@
 /* Begin PBXFileReference section */
 		228975EE64BAF180D49BA670 /* SyncQueue.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncQueue.swift; sourceTree = "<group>"; };
 		40410FAB990752C9520D9B32 /* SyncQueueTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SyncQueueTests.swift; sourceTree = "<group>"; };
+		F05F151EA9338C780D9C0A08 /* HistoryResendTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = HistoryResendTests.swift; sourceTree = "<group>"; };
 		F10000000000000000000001 /* PulsoApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PulsoApp.swift; sourceTree = "<group>"; };
 		F10000000000000000000002 /* AppServices.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppServices.swift; sourceTree = "<group>"; };
 		F10000000000000000000003 /* SampleDTO.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleDTO.swift; sourceTree = "<group>"; };
@@ -206,6 +208,7 @@
 				F10000000000000000000020 /* WireFormatTests.swift */,
 				F10000000000000000000021 /* TestSupport.swift */,
 				40410FAB990752C9520D9B32 /* SyncQueueTests.swift */,
+				F05F151EA9338C780D9C0A08 /* HistoryResendTests.swift */,
 			);
 			path = PulsoTests;
 			sourceTree = "<group>";
@@ -347,6 +350,7 @@
 				B10000000000000000000020 /* WireFormatTests.swift in Sources */,
 				B10000000000000000000021 /* TestSupport.swift in Sources */,
 				C3A343EE112066D216280368 /* SyncQueueTests.swift in Sources */,
+				F5D15D939B207086D62B95C5 /* HistoryResendTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

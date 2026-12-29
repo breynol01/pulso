@@ -29,6 +29,26 @@ enum SyncReason: CustomStringConvertible, Sendable {
     }
 }
 
+/// Types whose whole history is re-sent once per install. The server used to
+/// acknowledge workouts without storing them, so their anchors claim a
+/// delivery that never stuck. Until a full read of such a type has been
+/// queued, its anchor and the /latest cutoff are both ignored; an interrupted
+/// pass starts over (the server dedupes by uuid).
+enum HistoryResend {
+    static let keys: Set<String> = ["workout"]
+
+    private static func flag(_ key: String) -> String { "sync.historyResent.\(key)" }
+
+    static func isPending(_ key: String, defaults: UserDefaults = .standard) -> Bool {
+        keys.contains(key) && !defaults.bool(forKey: flag(key))
+    }
+
+    static func markDone(_ key: String, defaults: UserDefaults = .standard) {
+        guard keys.contains(key) else { return }
+        defaults.set(true, forKey: flag(key))
+    }
+}
+
 enum CatchUp {
     /// Safety margin subtracted from the server's newest timestamp: sources
     /// like WHOOP backfill days late, and re-sent overlap is free (the
@@ -125,7 +145,8 @@ actor SyncEngine {
         // anchor file that exists but fails to decode counts as missing —
         // it must trigger catch-up, not an unbounded full read.)
         var resolvedAnchors: [String: HKQueryAnchor] = [:]
-        for type in enabled {
+        let resending = Set(enabled.map(\.key).filter { HistoryResend.isPending($0) })
+        for type in enabled where !resending.contains(type.key) {
             if let anchor = anchorCache[type.key] ?? anchors.load(type.key) {
                 resolvedAnchors[type.key] = anchor
             }
@@ -146,7 +167,7 @@ actor SyncEngine {
                 if parsed.count < latest.count {
                     await log.warn("server /latest: \(latest.count - parsed.count) unparseable timestamp(s) ignored")
                 }
-                cutoffs = parsed.filter { missing.contains($0.key) }
+                cutoffs = parsed.filter { missing.contains($0.key) && !resending.contains($0.key) }
                 if !cutoffs.isEmpty {
                     await log.info("server /latest: catching up instead of full backfill for \(cutoffs.count) type(s)")
                 }
@@ -158,6 +179,10 @@ actor SyncEngine {
         for type in enabled {
             do {
                 queued += try await sync(type, anchor: resolvedAnchors[type.key], cutoffs: cutoffs)
+                if resending.contains(type.key) {
+                    HistoryResend.markDone(type.key)
+                    await log.info("\(type.key): full history re-sent")
+                }
             } catch {
                 anyFailed = true
                 authBlocked.insert(type.key)
